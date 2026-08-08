@@ -1,0 +1,326 @@
+:root {
+  --bg: #14171b;
+  --panel: #1b1f24;
+  --panel-border: #2a2f37;
+  --text-primary: #e8ebef;
+  --text-muted: #8a93a1;
+  --green: #35d07f;
+  --amber: #f0a93a;
+  --red: #ea5a5a;
+  --blue: #5aa9e6;
+  --track: #262b32;
+
+  --font-body: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "SFMono-Regular", "JetBrains Mono", Consolas, Menlo, "Courier New", monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(90, 169, 230, 0.06), transparent 40%),
+    radial-gradient(circle at 85% 100%, rgba(53, 208, 127, 0.05), transparent 40%);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  padding: 20px 28px 40px;
+  min-height: 100vh;
+}
+
+/* ---------- Topbar ---------- */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-bottom: 1px solid var(--panel-border);
+  padding-bottom: 14px;
+}
+
+.plant-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--blue);
+  text-transform: uppercase;
+}
+
+.topbar h1 {
+  margin: 4px 0 0;
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.status-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: background 0.2s;
+}
+.dot.ok { background: var(--green); box-shadow: 0 0 6px var(--green); }
+.dot.bad { background: var(--red); box-shadow: 0 0 6px var(--red); }
+
+.clock {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-primary);
+  min-width: 76px;
+  text-align: right;
+}
+
+.refresh-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 13px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.refresh-btn:hover { border-color: var(--blue); background: #20252b; }
+.refresh-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.refresh-btn svg.spinning { animation: spin 0.7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.last-updated {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  margin: 10px 2px 18px;
+}
+
+/* ---------- Grid ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+
+.card-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.info-dot {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  border: 1px solid var(--text-muted);
+  font-size: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+  text-transform: none;
+  font-family: var(--font-body);
+}
+
+/* Hero OEE — biggest, top-left */
+.card-hero {
+  grid-column: span 2;
+  grid-row: span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.card-hero .card-label { align-self: flex-start; }
+
+.gauge-wrap { position: relative; width: 100%; max-width: 220px; margin-top: 6px; }
+.gauge-svg { width: 100%; }
+.gauge-track { fill: none; stroke: var(--track); stroke-width: 14; stroke-linecap: round; }
+.gauge-fill {
+  fill: none; stroke: var(--green); stroke-width: 14; stroke-linecap: round;
+  stroke-dasharray: 251.2; stroke-dashoffset: 251.2;
+  transition: stroke-dashoffset 0.6s ease, stroke 0.3s ease;
+}
+.gauge-value {
+  position: absolute;
+  left: 50%; top: 66%; transform: translate(-50%, -50%);
+  font-family: var(--font-mono);
+  font-size: 34px;
+  font-weight: 700;
+}
+.gauge-value .unit { font-size: 16px; color: var(--text-muted); margin-left: 2px; }
+.gauge-scale {
+  display: flex; justify-content: space-between; width: 100%; max-width: 220px;
+  font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); margin-top: 2px;
+}
+.target-note { color: var(--text-muted); }
+
+/* Big number cards */
+.card-number {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+.number-value {
+  font-family: var(--font-mono);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+}
+.number-sub { font-size: 12px; color: var(--text-muted); }
+
+/* Small ring gauges (uptime / reject rate) */
+.card-gauge-sm {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.card-gauge-sm .card-label { align-self: flex-start; }
+.ring-wrap { position: relative; width: 92px; height: 92px; }
+.ring-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring-track { fill: none; stroke: var(--track); stroke-width: 9; }
+.ring-fill {
+  fill: none; stroke: var(--green); stroke-width: 9; stroke-linecap: round;
+  stroke-dasharray: 263.9; stroke-dashoffset: 263.9;
+  transition: stroke-dashoffset 0.6s ease, stroke 0.3s ease;
+}
+.ring-value {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-size: 18px; font-weight: 700;
+}
+
+/* Shift target progress bar */
+.card-progress {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+.progress-track {
+  width: 100%; height: 14px;
+  background: var(--track);
+  border-radius: 7px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue), var(--green));
+  border-radius: 7px 0 0 7px;
+  transition: width 0.6s ease;
+}
+.progress-labels {
+  display: flex; justify-content: space-between;
+  font-family: var(--font-mono); font-size: 12px; color: var(--text-muted);
+}
+.progress-labels span:first-child { color: var(--text-primary); font-weight: 600; }
+
+/* Chart */
+.card-chart {
+  grid-column: span 4;
+  grid-row: span 2;
+}
+.card-chart canvas { margin-top: 10px; }
+
+/* Downtime log */
+.card-log {
+  grid-column: span 6;
+}
+.log-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 13px;
+}
+.log-table th {
+  text-align: left;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--panel-border);
+}
+.log-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid #22262c;
+  font-family: var(--font-mono);
+}
+.log-table tr:last-child td { border-bottom: none; }
+.log-empty { color: var(--text-muted); font-family: var(--font-body); }
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-family: var(--font-body);
+  font-weight: 600;
+}
+.badge.long { background: rgba(234,90,90,0.14); color: var(--red); }
+.badge.mid { background: rgba(240,169,58,0.14); color: var(--amber); }
+.badge.short { background: rgba(53,208,127,0.14); color: var(--green); }
+
+/* Status color helpers applied via JS */
+.status-green { color: var(--green) !important; }
+.status-amber { color: var(--amber) !important; }
+.status-red { color: var(--red) !important; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .card-hero, .card-number, .card-gauge-sm, .card-progress, .card-chart, .card-log {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 560px) {
+  body { padding: 16px; }
+  .topbar { flex-direction: column; align-items: flex-start; }
+  .grid { grid-template-columns: 1fr; }
+  .card-hero, .card-number, .card-gauge-sm, .card-progress, .card-chart, .card-log {
+    grid-column: span 1;
+    grid-row: auto;
+  }
+}
