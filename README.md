@@ -67,9 +67,7 @@ double-clicking also works in most browsers, since it just calls the API over `f
   indicator and a "last updated" timestamp.
 
 ## Screenshot
-
-_Add a screenshot of the running dashboard here before submitting, e.g.:_
-
+https://drive.google.com/file/d/1YgvYXsCo65QZT-JE-lyKyQDXIRGKKEG2/view?usp=sharing
 ```markdown
 ![Dashboard screenshot](docs/screenshot.png)
 ```
